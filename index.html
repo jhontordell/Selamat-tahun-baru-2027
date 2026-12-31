@@ -19,11 +19,58 @@
             margin: 0;
             padding: 0;
             width: 100%;
-            height: 100%;
+            height: 100dvh;
             overflow: hidden;
-            background-color: #050510;
+            background-color: #1e293b;
+            background-image: radial-gradient(circle at 50% 35%, #334155 0%, #1e293b 65%, #0f172a 100%);
             font-family: 'Poppins', sans-serif;
             touch-action: manipulation;
+        }
+
+        .paper-bg-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .paper-wave-top {
+            position: absolute;
+            top: -12px;
+            left: -10%;
+            width: 120%;
+            height: 95px;
+            background: #e2d9c5;
+            border-bottom: 5px solid #ffffff;
+            border-radius: 0 0 50% 50% / 0 0 100% 100%;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .paper-wave-bottom-back {
+            position: absolute;
+            bottom: -15px;
+            left: -15%;
+            width: 130%;
+            height: 130px;
+            background: #fbbf24;
+            border-top: 5px solid #ffffff;
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            transform: rotate(-2deg);
+            box-shadow: 0 -10px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .paper-wave-bottom-front {
+            position: absolute;
+            bottom: -25px;
+            left: -10%;
+            width: 125%;
+            height: 105px;
+            background: #fffcf5;
+            border-top: 6px solid #ffffff;
+            border-radius: 55% 45% 0 0 / 100% 100% 0 0;
+            transform: rotate(1.5deg);
+            box-shadow: 0 -12px 28px rgba(0, 0, 0, 0.35);
         }
 
         canvas {
@@ -33,84 +80,200 @@
             left: 0;
             width: 100%;
             height: 100%;
-            z-index: 1;
+            z-index: 30;
+            pointer-events: none;
         }
 
         .font-script {
             font-family: 'Great Vibes', cursive;
         }
 
-        @keyframes fadeInScale {
+        @keyframes paperDropIn {
             0% {
                 opacity: 0;
-                transform: scale(0.85) translateY(20px);
+                transform: perspective(1000px) rotateX(28deg) translateY(70px) scale(0.84) rotate(-6deg);
+            }
+            60% {
+                opacity: 1;
+                transform: perspective(1000px) rotateX(-6deg) translateY(-10px) scale(1.02) rotate(1.5deg);
             }
             100% {
                 opacity: 1;
-                transform: scale(1) translateY(0);
+                transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1) rotate(0deg);
+            }
+        }
+
+        @keyframes paperBackFanOut {
+            0% {
+                transform: rotate(0deg) translate(0, 0) scale(0.95);
+            }
+            100% {
+                transform: rotate(-3.5deg) translate(-6px, 6px) scale(1);
+            }
+        }
+
+        @keyframes paperTapeStick {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -18px) scale(1.18) rotate(-8deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(-50%, 0) scale(1) rotate(-2deg);
+            }
+        }
+
+        @keyframes paperPopLayer {
+            0% {
+                opacity: 0;
+                transform: translateY(14px) scale(0.86);
+            }
+            70% {
+                opacity: 1;
+                transform: translateY(-2px) scale(1.04);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
             }
         }
 
         .animate-reveal {
-            animation: fadeInScale 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: paperDropIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transform-origin: center bottom;
         }
 
-        .gold-text {
-            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            text-shadow: 0px 0px 25px rgba(252, 246, 186, 0.3);
+        .animate-reveal .paper-card-back {
+            animation: paperBackFanOut 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
         }
 
-        .glass-card {
-            background: rgba(15, 23, 42, 0.55);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 215, 0, 0.25);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 30px rgba(255, 215, 0, 0.15);
+        .animate-reveal .paper-tape {
+            animation: paperTapeStick 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.65s both;
         }
 
-        @keyframes pulse-glow {
-            0%, 100% { box-shadow: 0 0 15px rgba(251, 191, 36, 0.4); }
-            50% { box-shadow: 0 0 30px rgba(251, 191, 36, 0.8); }
+        .animate-reveal .paper-layer-1 {
+            animation: paperPopLayer 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
         }
-        .btn-glow {
-            animation: pulse-glow 2.5s infinite;
+
+        .animate-reveal .paper-layer-2 {
+            animation: paperPopLayer 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+        }
+
+        .animate-reveal .paper-layer-3 {
+            animation: paperPopLayer 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both;
+        }
+
+        .animate-reveal .paper-layer-4 {
+            animation: paperPopLayer 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.72s both;
+        }
+
+        .paper-card-back {
+            background-color: #e2d9c5;
+            border: 4px solid #fffdf9;
+            transform: rotate(-3deg);
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .paper-card {
+            background-color: #fffcf5;
+            background-image: radial-gradient(rgba(139, 115, 85, 0.06) 1px, transparent 0);
+            background-size: 16px 16px;
+            border: 6px solid #ffffff;
+            box-shadow:
+                0 1px 0 #ebe5d8,
+                0 4px 0 #e0d6c3,
+                0 18px 36px rgba(0, 0, 0, 0.42),
+                inset 0 0 24px rgba(180, 155, 120, 0.12);
+        }
+
+        .paper-text-dark {
+            color: #1e293b;
+            filter: drop-shadow(2px 3px 0px rgba(148, 163, 184, 0.45));
+        }
+
+        .paper-text-year {
+            color: #e11d48;
+            -webkit-text-stroke: 3px #ffffff;
+            paint-order: stroke fill;
+            filter: drop-shadow(0px 5px 0px rgba(15, 23, 42, 0.2));
+        }
+
+        .paper-badge {
+            background-color: #fef3c7;
+            color: #92400e;
+            border: 2.5px solid #ffffff;
+            box-shadow: 0 4px 0 #d97706, 0 8px 14px rgba(0, 0, 0, 0.12);
+            transform: rotate(-1.5deg);
+        }
+
+        .paper-tape {
+            background-color: rgba(254, 240, 138, 0.85);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+            transform: rotate(-2deg);
+        }
+
+        .paper-btn {
+            background-color: #f59e0b;
+            color: #ffffff;
+            border: 3px solid #ffffff;
+            box-shadow: 0 5px 0 #b45309, 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .paper-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #b45309, 0 4px 8px rgba(0, 0, 0, 0.2);
         }
     </style>
 </head>
-<body class="relative flex items-center justify-center text-white select-none">
+<body class="relative flex items-center justify-center select-none">
+
+    <!-- Lapisan dekorasi paper cut full layar -->
+    <div class="paper-bg-layer">
+        <div class="paper-wave-top"></div>
+        <div class="paper-wave-bottom-back"></div>
+        <div class="paper-wave-bottom-front"></div>
+    </div>
 
     <canvas id="fireworksCanvas"></canvas>
 
-    <div id="greetingContainer" class="relative z-10 w-full max-w-md px-5 opacity-0 pointer-events-none transition-all duration-1000">
-        <div class="glass-card rounded-3xl p-7 text-center relative overflow-hidden">
-            
-            <div class="absolute -top-10 -right-10 w-24 h-24 bg-amber-400 rounded-full mix-blend-screen filter blur-2xl opacity-20"></div>
-            <div class="absolute -bottom-10 -left-10 w-24 h-24 bg-purple-500 rounded-full mix-blend-screen filter blur-2xl opacity-20"></div>
+    <div id="greetingContainer" class="relative z-10 w-full h-full flex items-center justify-center p-4 sm:p-6 opacity-0 pointer-events-none transition-all duration-1000">
+        <div class="relative w-full max-w-md my-auto">
+            <!-- Lapisan kertas belakang -->
+            <div class="paper-card-back absolute inset-0 rounded-3xl"></div>
 
-            <h1 class="font-script text-5xl sm:text-6xl gold-text leading-tight mb-1">
-                Selamat Tahun Baru
-            </h1>
-            <div class="text-5xl sm:text-6xl font-bold tracking-wider gold-text mb-3 drop-shadow-lg">
-                2027
-            </div>
+            <!-- Selotip kertas di atas -->
+            <div class="paper-tape w-24 h-6 mx-auto absolute -top-3 left-1/2 -translate-x-1/2 z-20 rounded-sm"></div>
 
-            <div class="text-amber-300 text-lg sm:text-xl font-semibold mb-4 tracking-wide">
-                Omang Nia ✨
-            </div>
+            <!-- Kartu kertas utama -->
+            <div class="paper-card relative z-10 rounded-3xl px-6 py-8 sm:p-8 text-center overflow-hidden">
+                <!-- Aksen potongan kertas sudut -->
+                <div class="absolute -top-8 -right-8 w-20 h-20 bg-rose-400 rounded-full border-4 border-white shadow-md opacity-90"></div>
+                <div class="absolute -bottom-10 -left-8 w-24 h-24 bg-amber-300 rounded-full border-4 border-white shadow-md opacity-90"></div>
+                <div class="absolute top-12 -left-6 w-12 h-12 bg-teal-400 rotate-45 border-4 border-white shadow-sm opacity-80"></div>
 
-            <div class="w-20 h-0.5 bg-gradient-to-r from-transparent via-amber-400 to-transparent mx-auto mb-5 opacity-70"></div>
+                <h1 class="paper-layer-1 font-script text-5xl sm:text-6xl paper-text-dark leading-tight mb-1 relative z-10">
+                    Selamat Tahun Baru
+                </h1>
+                <div class="paper-layer-2 text-5xl sm:text-6xl font-bold tracking-wider paper-text-year mb-3 relative z-10">
+                    2027
+                </div>
 
-            <p class="text-slate-200 text-sm sm:text-base leading-relaxed font-light mb-6">
-                Moga tahun ini jadi tahun terbaik untuk mu, moga rejekimu lancar, sehat selalu dan moga jadi pribadi yang lebih baik lagi. Pokoknyaa Bahagia terus yaa
-            </p>
+                <div class="paper-layer-3 inline-block paper-badge px-5 py-1 rounded-full text-base sm:text-lg font-bold mb-4 tracking-wide relative z-10">
+                    Omang Nia ✨
+                </div>
 
-            <div class="flex flex-col gap-3">
-                <button id="launchMoreBtn" class="btn-glow w-full py-3 px-5 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 text-slate-950 font-semibold text-sm shadow-lg active:scale-95 transition-transform flex items-center justify-center gap-2 cursor-pointer pointer-events-auto">
-                    <span>🎆</span> Nyalain kembang api
-                </button>
+                <div class="paper-layer-3 w-24 border-b-2 border-dashed border-slate-300 mx-auto mb-5 relative z-10"></div>
+
+                <p class="paper-layer-4 text-slate-700 text-sm sm:text-base leading-relaxed font-medium mb-6 relative z-10">
+                    Moga tahun ini jadi tahun terbaik untuk mu, moga rejekimu lancar, sehat selalu dan moga jadi pribadi yang lebih baik lagi. Pokoknyaa Bahagia terus yaa
+                </p>
+
+                <div class="paper-layer-4 flex flex-col gap-3 relative z-10">
+                    <button id="launchMoreBtn" class="paper-btn w-full py-3 px-5 rounded-2xl font-bold text-sm tracking-wide flex items-center justify-center gap-2 cursor-pointer pointer-events-auto">
+                        <span>🎆</span> Nyalain kembang api
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -125,6 +288,16 @@
         let particles = [];
         let hue = 120;
         let isGreetingShown = false;
+
+        const paperColors = [
+            '#fb7185',
+            '#fbbf24',
+            '#34d399',
+            '#38bdf8',
+            '#a78bfa',
+            '#fef3c7',
+            '#f472b6'
+        ];
 
         function resizeCanvas() {
             canvas.width = window.innerWidth;
@@ -161,8 +334,7 @@
                 this.angle = Math.atan2(ty - sy, tx - sx);
                 this.speed = 3;
                 this.acceleration = 1.04;
-                this.brightness = random(55, 80);
-                this.targetHue = random(0, 360);
+                this.color = paperColors[Math.floor(random(0, paperColors.length))];
             }
 
             update(index) {
@@ -175,7 +347,7 @@
                 this.distanceTraveled = calculateDistance(this.sx, this.sy, this.x + vx, this.y + vy);
 
                 if (this.distanceTraveled >= this.distanceToTarget) {
-                    createParticles(this.tx, this.ty, this.targetHue);
+                    createParticles(this.tx, this.ty);
                     fireworks.splice(index, 1);
                 } else {
                     this.x += vx;
@@ -184,40 +356,43 @@
             }
 
             draw() {
+                ctx.save();
                 ctx.beginPath();
                 ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
                 ctx.lineTo(this.x, this.y);
-                ctx.strokeStyle = `hsl(${this.targetHue}, 100%, ${this.brightness}%)`;
-                ctx.lineWidth = 2.5;
+                ctx.strokeStyle = this.color;
+                ctx.lineWidth = 4;
+                ctx.lineCap = 'round';
+                ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
+                ctx.shadowBlur = 4;
+                ctx.shadowOffsetY = 3;
                 ctx.stroke();
+                ctx.restore();
             }
         }
 
         class Particle {
-            constructor(x, y, baseHue) {
+            constructor(x, y) {
                 this.x = x;
                 this.y = y;
-                this.coordinates = [];
-                this.coordinateCount = 5;
-                while (this.coordinateCount--) {
-                    this.coordinates.push([this.x, this.y]);
-                }
                 this.angle = random(0, Math.PI * 2);
-                this.speed = random(1.5, 11);
-                this.friction = 0.95;
-                this.gravity = 0.85;
-                this.hue = random(baseHue - 25, baseHue + 25);
-                this.brightness = random(50, 85);
+                this.speed = random(2, 10);
+                this.friction = 0.94;
+                this.gravity = 0.45;
+                this.color = paperColors[Math.floor(random(0, paperColors.length))];
+                this.size = random(6, 11);
+                this.rotation = random(0, Math.PI * 2);
+                this.rotationSpeed = random(-0.15, 0.15);
+                this.shape = Math.floor(random(0, 3));
                 this.alpha = 1;
-                this.decay = random(0.012, 0.025);
+                this.decay = random(0.01, 0.02);
             }
 
             update(index) {
-                this.coordinates.pop();
-                this.coordinates.unshift([this.x, this.y]);
                 this.speed *= this.friction;
                 this.x += Math.cos(this.angle) * this.speed;
                 this.y += Math.sin(this.angle) * this.speed + this.gravity;
+                this.rotation += this.rotationSpeed;
                 this.alpha -= this.decay;
 
                 if (this.alpha <= this.decay) {
@@ -226,19 +401,38 @@
             }
 
             draw() {
-                ctx.beginPath();
-                ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
-                ctx.lineTo(this.x, this.y);
-                ctx.strokeStyle = `hsla(${this.hue}, 100%, ${this.brightness}%, ${this.alpha})`;
-                ctx.lineWidth = 2;
-                ctx.stroke();
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.alpha);
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.fillStyle = this.color;
+                ctx.shadowColor = 'rgba(0, 0, 0, 0.3)';
+                ctx.shadowBlur = 4;
+                ctx.shadowOffsetY = 3;
+
+                if (this.shape === 0) {
+                    ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size * 0.7);
+                } else if (this.shape === 1) {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size / 2.2, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    ctx.beginPath();
+                    ctx.moveTo(0, -this.size / 1.8);
+                    ctx.lineTo(this.size / 1.8, this.size / 2);
+                    ctx.lineTo(-this.size / 1.8, this.size / 2);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+
+                ctx.restore();
             }
         }
 
-        function createParticles(x, y, baseHue) {
-            const particleCount = window.innerWidth < 600 ? 45 : 70;
+        function createParticles(x, y) {
+            const particleCount = window.innerWidth < 600 ? 32 : 48;
             for (let i = 0; i < particleCount; i++) {
-                particles.push(new Particle(x, y, baseHue));
+                particles.push(new Particle(x, y));
             }
         }
 
@@ -264,10 +458,7 @@
         function animate() {
             requestAnimationFrame(animate);
 
-            ctx.globalCompositeOperation = 'destination-out';
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.globalCompositeOperation = 'lighter';
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
 
             for (let i = fireworks.length - 1; i >= 0; i--) {
                 fireworks[i].draw();
@@ -292,11 +483,13 @@
             fireworks.push(new Firework(canvas.width / 2, canvas.height, x, y));
         }
 
-        canvas.addEventListener('click', (e) => {
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('#launchMoreBtn')) return;
             handleScreenInteraction(e.clientX, e.clientY);
         });
 
-        canvas.addEventListener('touchstart', (e) => {
+        document.addEventListener('touchstart', (e) => {
+            if (e.target.closest('#launchMoreBtn')) return;
             if (e.touches.length > 0) {
                 handleScreenInteraction(e.touches[0].clientX, e.touches[0].clientY);
             }
