@@ -1,0 +1,365 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Selamat Tahun Baru 2027!</title>
+    <!-- Open Graph Meta Tags untuk Preview WhatsApp yang Menarik -->
+    <meta property="og:title" content="Ada Pesan Spesial Tahun Baru 2027 Untukmu! ✨">
+    <meta property="og:description" content="Ketuk tautan ini untuk melihat kejutan kembang api dan ucapan spesial.">
+    <meta property="og:type" content="website">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Poppins & Great Vibes untuk nuansa elegan -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Pengaturan dasar agar pas di layar HP tanpa scroll */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #050510;
+            font-family: 'Poppins', sans-serif;
+            touch-action: manipulation;
+        }
+
+        /* Canvas memenuhi seluruh layar */
+        canvas {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* Font kaligrafi untuk judul */
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        /* Efek animasi melayang dan muncul perlahan */
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.85) translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .animate-reveal {
+            animation: fadeInScale 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Efek teks berkilau emas */
+        .gold-text {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0px 0px 25px rgba(252, 246, 186, 0.3);
+        }
+
+        /* Efek glassmorphism untuk kartu ucapan */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 30px rgba(255, 215, 0, 0.15);
+        }
+
+        /* Animasi tombol berdenyut lembut */
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 15px rgba(251, 191, 36, 0.4); }
+            50% { box-shadow: 0 0 30px rgba(251, 191, 36, 0.8); }
+        }
+        .btn-glow {
+            animation: pulse-glow 2.5s infinite;
+        }
+    </style>
+</head>
+<body class="relative flex items-center justify-center text-white select-none">
+
+    <!-- Kanvas untuk Animasi Kembang Api -->
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- Kontainer Kartu Ucapan (Awalnya Tersembunyi) -->
+    <div id="greetingContainer" class="relative z-10 w-full max-w-md px-5 opacity-0 pointer-events-none transition-all duration-1000">
+        <div class="glass-card rounded-3xl p-7 text-center relative overflow-hidden">
+            
+            <!-- Dekorasi sudut -->
+            <div class="absolute -top-10 -right-10 w-24 h-24 bg-amber-400 rounded-full mix-blend-screen filter blur-2xl opacity-20"></div>
+            <div class="absolute -bottom-10 -left-10 w-24 h-24 bg-purple-500 rounded-full mix-blend-screen filter blur-2xl opacity-20"></div>
+
+            <!-- Judul Utama -->
+            <h1 class="font-script text-5xl sm:text-6xl gold-text leading-tight mb-1">
+                Selamat Tahun Baru
+            </h1>
+            <div class="text-5xl sm:text-6xl font-bold tracking-wider gold-text mb-3 drop-shadow-lg">
+                2027
+            </div>
+
+            <!-- Nama Penerima -->
+            <div class="text-amber-300 text-lg sm:text-xl font-semibold mb-4 tracking-wide">
+                Untuk Omang Nia ✨
+            </div>
+
+            <!-- Garis pemisah elegan -->
+            <div class="w-20 h-0.5 bg-gradient-to-r from-transparent via-amber-400 to-transparent mx-auto mb-5 opacity-70"></div>
+
+            <!-- Isi Pesan -->
+            <p class="text-slate-200 text-sm sm:text-base leading-relaxed font-light mb-6">
+                Moga tahun ini jadi tahun terbaik untuk mu, moga rejekimu lancar, sehat selalu dan moga jadi pribadi yang lebih baik lagi.
+            </p>
+
+            <!-- Tombol Interaktif -->
+            <div class="flex flex-col gap-3">
+                <button id="launchMoreBtn" class="btn-glow w-full py-3 px-5 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 text-slate-950 font-semibold text-sm shadow-lg active:scale-95 transition-transform flex items-center justify-center gap-2 cursor-pointer pointer-events-auto">
+                    <span>🎆</span> Nyalain kembang api
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Logika Animasi Kembang Api & Kemunculan Kartu Ucapan
+         * Menggunakan HTML5 Canvas API agar ringan dan mulus di layar HP.
+         */
+
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+        const greetingContainer = document.getElementById('greetingContainer');
+        const launchMoreBtn = document.getElementById('launchMoreBtn');
+
+        let fireworks = [];
+        let particles = [];
+        let hue = 120;
+        let isGreetingShown = false;
+
+        // Menyesuaikan ukuran kanvas dengan layar perangkat
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Fungsi pembantu angka acak
+        function random(min, max) {
+            return Math.random() * (max - min) + min;
+        }
+
+        // Menghitung jarak antar dua titik
+        function calculateDistance(p1x, p1y, p2x, p2y) {
+            const xDistance = p1x - p2x;
+            const yDistance = p1y - p2y;
+            return Math.sqrt(Math.pow(xDistance, 2) + Math.pow(yDistance, 2));
+        }
+
+        // Kelas Roket Kembang Api (yang meluncur ke atas)
+        class Firework {
+            constructor(sx, sy, tx, ty) {
+                this.x = sx;
+                this.y = sy;
+                this.sx = sx;
+                this.sy = sy;
+                this.tx = tx;
+                this.ty = ty;
+                this.distanceToTarget = calculateDistance(sx, sy, tx, ty);
+                this.distanceTraveled = 0;
+                this.coordinates = [];
+                this.coordinateCount = 3;
+                while (this.coordinateCount--) {
+                    this.coordinates.push([this.x, this.y]);
+                }
+                this.angle = Math.atan2(ty - sy, tx - sx);
+                this.speed = 3;
+                this.acceleration = 1.04;
+                this.brightness = random(55, 80);
+                this.targetHue = random(0, 360);
+            }
+
+            update(index) {
+                this.coordinates.pop();
+                this.coordinates.unshift([this.x, this.y]);
+
+                this.speed *= this.acceleration;
+                const vx = Math.cos(this.angle) * this.speed;
+                const vy = Math.sin(this.angle) * this.speed;
+                this.distanceTraveled = calculateDistance(this.sx, this.sy, this.x + vx, this.y + vy);
+
+                if (this.distanceTraveled >= this.distanceToTarget) {
+                    createParticles(this.tx, this.ty, this.targetHue);
+                    fireworks.splice(index, 1);
+                } else {
+                    this.x += vx;
+                    this.y += vy;
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
+                ctx.lineTo(this.x, this.y);
+                ctx.strokeStyle = `hsl(${this.targetHue}, 100%, ${this.brightness}%)`;
+                ctx.lineWidth = 2.5;
+                ctx.stroke();
+            }
+        }
+
+        // Kelas Partikel Ledakan Kembang Api
+        class Particle {
+            constructor(x, y, baseHue) {
+                this.x = x;
+                this.y = y;
+                this.coordinates = [];
+                this.coordinateCount = 5;
+                while (this.coordinateCount--) {
+                    this.coordinates.push([this.x, this.y]);
+                }
+                this.angle = random(0, Math.PI * 2);
+                this.speed = random(1.5, 11);
+                this.friction = 0.95;
+                this.gravity = 0.85;
+                this.hue = random(baseHue - 25, baseHue + 25);
+                this.brightness = random(50, 85);
+                this.alpha = 1;
+                this.decay = random(0.012, 0.025);
+            }
+
+            update(index) {
+                this.coordinates.pop();
+                this.coordinates.unshift([this.x, this.y]);
+                this.speed *= this.friction;
+                this.x += Math.cos(this.angle) * this.speed;
+                this.y += Math.sin(this.angle) * this.speed + this.gravity;
+                this.alpha -= this.decay;
+
+                if (this.alpha <= this.decay) {
+                    particles.splice(index, 1);
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
+                ctx.lineTo(this.x, this.y);
+                ctx.strokeStyle = `hsla(${this.hue}, 100%, ${this.brightness}%, ${this.alpha})`;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+        }
+
+        // Membuat ledakan partikel
+        function createParticles(x, y, baseHue) {
+            const particleCount = window.innerWidth < 600 ? 45 : 70; // Optimasi untuk layar HP
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle(x, y, baseHue));
+            }
+        }
+
+        // Meluncurkan satu kembang api acak
+        function launchRandomFirework() {
+            const startX = random(canvas.width * 0.2, canvas.width * 0.8);
+            const startY = canvas.height;
+            const targetX = random(canvas.width * 0.1, canvas.width * 0.9);
+            const targetY = random(canvas.height * 0.1, canvas.height * 0.45);
+            fireworks.push(new Firework(startX, startY, targetX, targetY));
+        }
+
+        // Pesta kembang api (meluncurkan beberapa sekaligus)
+        function launchSalvo(count = 4) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    launchRandomFirework();
+                }, i * 220);
+            }
+        }
+
+        // Loop utama animasi
+        let timerTick = 0;
+        let timerTotal = 55; // Interval kembang api otomatis
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // Efek jejak (trail) cahaya memudar
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.globalCompositeOperation = 'lighter';
+
+            // Update dan gambar semua roket
+            for (let i = fireworks.length - 1; i >= 0; i--) {
+                fireworks[i].draw();
+                fireworks[i].update(i);
+            }
+
+            // Update dan gambar semua partikel
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].draw();
+                particles[i].update(i);
+            }
+
+            // Peluncuran otomatis berkala
+            if (timerTick >= timerTotal) {
+                launchRandomFirework();
+                timerTick = 0;
+                timerTotal = random(40, 85);
+            } else {
+                timerTick++;
+            }
+        }
+
+        // Interaksi sentuhan / klik layar untuk menembakkan kembang api ke titik tersebut
+        function handleScreenInteraction(x, y) {
+            fireworks.push(new Firework(canvas.width / 2, canvas.height, x, y));
+        }
+
+        canvas.addEventListener('click', (e) => {
+            handleScreenInteraction(e.clientX, e.clientY);
+        });
+
+        canvas.addEventListener('touchstart', (e) => {
+            if (e.touches.length > 0) {
+                handleScreenInteraction(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+
+        // Tombol "Nyalakan Kembang Api Lagi"
+        launchMoreBtn.addEventListener('click', () => {
+            launchSalvo(6);
+        });
+
+        // Mulai animasi saat halaman selesai dimuat
+        window.onload = function() {
+            animate();
+
+            // Langsung tembakkan pembukaan kembang api meriah!
+            launchSalvo(5);
+
+            // Munculkan kartu ucapan setelah kembang api pertama meledak (2.5 detik)
+            setTimeout(() => {
+                greetingContainer.classList.remove('opacity-0', 'pointer-events-none');
+                greetingContainer.classList.add('animate-reveal');
+                isGreetingShown = true;
+            }, 2500);
+        };
+    </script>
+</body>
+</html>
+```
