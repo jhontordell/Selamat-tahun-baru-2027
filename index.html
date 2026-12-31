@@ -1,25 +1,20 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Selamat Tahun Baru 2027!</title>
-    <!-- Open Graph Meta Tags untuk Preview WhatsApp yang Menarik -->
     <meta property="og:title" content="Ada Pesan Spesial Tahun Baru 2027 Untukmu! ✨">
     <meta property="og:description" content="Ketuk tautan ini untuk melihat kejutan kembang api dan ucapan spesial.">
     <meta property="og:type" content="website">
     
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Google Fonts: Poppins & Great Vibes untuk nuansa elegan -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     
     <style>
-        /* Pengaturan dasar agar pas di layar HP tanpa scroll */
         body, html {
             margin: 0;
             padding: 0;
@@ -31,7 +26,6 @@
             touch-action: manipulation;
         }
 
-        /* Canvas memenuhi seluruh layar */
         canvas {
             display: block;
             position: fixed;
@@ -42,12 +36,10 @@
             z-index: 1;
         }
 
-        /* Font kaligrafi untuk judul */
         .font-script {
             font-family: 'Great Vibes', cursive;
         }
 
-        /* Efek animasi melayang dan muncul perlahan */
         @keyframes fadeInScale {
             0% {
                 opacity: 0;
@@ -63,7 +55,6 @@
             animation: fadeInScale 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
-        /* Efek teks berkilau emas */
         .gold-text {
             background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
             -webkit-background-clip: text;
@@ -72,7 +63,6 @@
             text-shadow: 0px 0px 25px rgba(252, 246, 186, 0.3);
         }
 
-        /* Efek glassmorphism untuk kartu ucapan */
         .glass-card {
             background: rgba(15, 23, 42, 0.55);
             backdrop-filter: blur(12px);
@@ -81,7 +71,6 @@
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 30px rgba(255, 215, 0, 0.15);
         }
 
-        /* Animasi tombol berdenyut lembut */
         @keyframes pulse-glow {
             0%, 100% { box-shadow: 0 0 15px rgba(251, 191, 36, 0.4); }
             50% { box-shadow: 0 0 30px rgba(251, 191, 36, 0.8); }
@@ -93,18 +82,14 @@
 </head>
 <body class="relative flex items-center justify-center text-white select-none">
 
-    <!-- Kanvas untuk Animasi Kembang Api -->
     <canvas id="fireworksCanvas"></canvas>
 
-    <!-- Kontainer Kartu Ucapan (Awalnya Tersembunyi) -->
     <div id="greetingContainer" class="relative z-10 w-full max-w-md px-5 opacity-0 pointer-events-none transition-all duration-1000">
         <div class="glass-card rounded-3xl p-7 text-center relative overflow-hidden">
             
-            <!-- Dekorasi sudut -->
             <div class="absolute -top-10 -right-10 w-24 h-24 bg-amber-400 rounded-full mix-blend-screen filter blur-2xl opacity-20"></div>
             <div class="absolute -bottom-10 -left-10 w-24 h-24 bg-purple-500 rounded-full mix-blend-screen filter blur-2xl opacity-20"></div>
 
-            <!-- Judul Utama -->
             <h1 class="font-script text-5xl sm:text-6xl gold-text leading-tight mb-1">
                 Selamat Tahun Baru
             </h1>
@@ -112,20 +97,16 @@
                 2027
             </div>
 
-            <!-- Nama Penerima -->
             <div class="text-amber-300 text-lg sm:text-xl font-semibold mb-4 tracking-wide">
                 Untuk Omang Nia ✨
             </div>
 
-            <!-- Garis pemisah elegan -->
             <div class="w-20 h-0.5 bg-gradient-to-r from-transparent via-amber-400 to-transparent mx-auto mb-5 opacity-70"></div>
 
-            <!-- Isi Pesan -->
             <p class="text-slate-200 text-sm sm:text-base leading-relaxed font-light mb-6">
                 Moga tahun ini jadi tahun terbaik untuk mu, moga rejekimu lancar, sehat selalu dan moga jadi pribadi yang lebih baik lagi.
             </p>
 
-            <!-- Tombol Interaktif -->
             <div class="flex flex-col gap-3">
                 <button id="launchMoreBtn" class="btn-glow w-full py-3 px-5 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 text-slate-950 font-semibold text-sm shadow-lg active:scale-95 transition-transform flex items-center justify-center gap-2 cursor-pointer pointer-events-auto">
                     <span>🎆</span> Nyalain kembang api
@@ -135,11 +116,6 @@
     </div>
 
     <script>
-        /**
-         * Logika Animasi Kembang Api & Kemunculan Kartu Ucapan
-         * Menggunakan HTML5 Canvas API agar ringan dan mulus di layar HP.
-         */
-
         const canvas = document.getElementById('fireworksCanvas');
         const ctx = canvas.getContext('2d');
         const greetingContainer = document.getElementById('greetingContainer');
@@ -150,7 +126,6 @@
         let hue = 120;
         let isGreetingShown = false;
 
-        // Menyesuaikan ukuran kanvas dengan layar perangkat
         function resizeCanvas() {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
@@ -158,19 +133,16 @@
         window.addEventListener('resize', resizeCanvas);
         resizeCanvas();
 
-        // Fungsi pembantu angka acak
         function random(min, max) {
             return Math.random() * (max - min) + min;
         }
 
-        // Menghitung jarak antar dua titik
         function calculateDistance(p1x, p1y, p2x, p2y) {
             const xDistance = p1x - p2x;
             const yDistance = p1y - p2y;
             return Math.sqrt(Math.pow(xDistance, 2) + Math.pow(yDistance, 2));
         }
 
-        // Kelas Roket Kembang Api (yang meluncur ke atas)
         class Firework {
             constructor(sx, sy, tx, ty) {
                 this.x = sx;
@@ -221,7 +193,6 @@
             }
         }
 
-        // Kelas Partikel Ledakan Kembang Api
         class Particle {
             constructor(x, y, baseHue) {
                 this.x = x;
@@ -264,15 +235,13 @@
             }
         }
 
-        // Membuat ledakan partikel
         function createParticles(x, y, baseHue) {
-            const particleCount = window.innerWidth < 600 ? 45 : 70; // Optimasi untuk layar HP
+            const particleCount = window.innerWidth < 600 ? 45 : 70;
             for (let i = 0; i < particleCount; i++) {
                 particles.push(new Particle(x, y, baseHue));
             }
         }
 
-        // Meluncurkan satu kembang api acak
         function launchRandomFirework() {
             const startX = random(canvas.width * 0.2, canvas.width * 0.8);
             const startY = canvas.height;
@@ -281,7 +250,6 @@
             fireworks.push(new Firework(startX, startY, targetX, targetY));
         }
 
-        // Pesta kembang api (meluncurkan beberapa sekaligus)
         function launchSalvo(count = 4) {
             for (let i = 0; i < count; i++) {
                 setTimeout(() => {
@@ -290,32 +258,27 @@
             }
         }
 
-        // Loop utama animasi
         let timerTick = 0;
-        let timerTotal = 55; // Interval kembang api otomatis
+        let timerTotal = 55;
 
         function animate() {
             requestAnimationFrame(animate);
 
-            // Efek jejak (trail) cahaya memudar
             ctx.globalCompositeOperation = 'destination-out';
             ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
             ctx.globalCompositeOperation = 'lighter';
 
-            // Update dan gambar semua roket
             for (let i = fireworks.length - 1; i >= 0; i--) {
                 fireworks[i].draw();
                 fireworks[i].update(i);
             }
 
-            // Update dan gambar semua partikel
             for (let i = particles.length - 1; i >= 0; i--) {
                 particles[i].draw();
                 particles[i].update(i);
             }
 
-            // Peluncuran otomatis berkala
             if (timerTick >= timerTotal) {
                 launchRandomFirework();
                 timerTick = 0;
@@ -325,7 +288,6 @@
             }
         }
 
-        // Interaksi sentuhan / klik layar untuk menembakkan kembang api ke titik tersebut
         function handleScreenInteraction(x, y) {
             fireworks.push(new Firework(canvas.width / 2, canvas.height, x, y));
         }
@@ -340,19 +302,14 @@
             }
         }, { passive: true });
 
-        // Tombol "Nyalakan Kembang Api Lagi"
         launchMoreBtn.addEventListener('click', () => {
             launchSalvo(6);
         });
 
-        // Mulai animasi saat halaman selesai dimuat
         window.onload = function() {
             animate();
-
-            // Langsung tembakkan pembukaan kembang api meriah!
             launchSalvo(5);
 
-            // Munculkan kartu ucapan setelah kembang api pertama meledak (2.5 detik)
             setTimeout(() => {
                 greetingContainer.classList.remove('opacity-0', 'pointer-events-none');
                 greetingContainer.classList.add('animate-reveal');
